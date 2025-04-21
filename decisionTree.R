@@ -4,7 +4,7 @@ library(rpart)
 library(rpart.plot)  
 library(pROC)   
 
-# Dataset MM PB 50% filtering across all groups
+# Dataset MM PB 50% filtering across all.
 # dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers\\All_proteins_filtered\\50%_cutoff\\NvsMGUS,ID,REL,REM.csv") 
 # dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers\\All_proteins_filtered\\50%_cutoff\\NvsID,REL.csv")
 # dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers\\All_proteins_filtered\\50%_cutoff\\N,MGUSvsID,REL.csv")
