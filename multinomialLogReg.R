@@ -7,21 +7,15 @@ library(ggsignif)
 library(dplyr)
 library(extrafont)
 
-# 100 iterations of multinom
-
-
-dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers\\All_proteins_filtered\\50%_cutoff\\MultinomialGeneral_NvsMGUSvsIDvsREL.csv")
-dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers\\All_proteins_filtered\\50%_cutoff\\MultinomialGeneral_NvsMGUSvsID,REL,REM.csv")
-dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers MMBM\\GENMultinomial_MMBM_NvsMGUSvsAD,REM_50%.csv")
-
-# Make sure class is factor
+# Dataset MM PB 50% filtering across all groups
+dataset <- read.csv("****insert file path accordingly****") 
 dataset$Class <- factor(dataset$Class, levels = c("N", "Asymptomatic", "Symptomatic"))
 
 # Select predictors
-selected_predictors <- c("ALAD", "S100A7", "LGALS1", "APOC1", "KRT78", "CD226") # PB
-selected_predictors <- c("C8G", "GLIPR2", "FGG", "ENO1") # BM
+selected_predictors <- c("ALAD", "S100A7", "LGALS1", "APOC1", "KRT78", "CD226") # For MM PB
+selected_predictors <- c("C8G", "GLIPR2", "FGG", "ENO1") # For MM BM
 
-# Initialize storage
+# Lists to store results
 accuracy_vec <- c()
 sensitivity_list <- list()
 specificity_list <- list()
@@ -32,28 +26,29 @@ roc_test_list <- list()
 auc_train_values <- c()
 auc_test_values <- c()
 
+# 100 iterations of cross validation of multinomial logistic regression
 set.seed(123)
-
-for (i in 1:100) {
-  # Data split
+n_iterations <- 100 
+for (i in 1:n_iterations) {
+  # Stratified train-test split (70% train, 30% test)
   trainIndex <- createDataPartition(dataset$Class, p = 0.7, list = FALSE)
   trainData <- dataset[trainIndex, ]
   testData <- dataset[-trainIndex, ]
   
+  # Use selected predictors
   train_df <- trainData[, c("Class", selected_predictors)]
   test_df <- testData[, c("Class", selected_predictors)]
   
   # Train model
   model <- multinom(Class ~ ., data = train_df, maxit = 100, trace = FALSE)
   
-  # Predictions
+  # Compute predicted probabilities
   pred_test <- predict(model, newdata = test_df, type = "class")
   prob_test <- predict(model, newdata = test_df, type = "probs")
-  
   pred_train <- predict(model, newdata = train_df, type = "class")
   prob_train <- predict(model, newdata = train_df, type = "probs")
   
-  # Confusion Matrix and Metrics
+  # Compute confusion matrix and performance metrics
   cm <- confusionMatrix(pred_test, test_df$Class)
   accuracy_vec <- c(accuracy_vec, cm$overall["Accuracy"])
   sensitivity_list[[i]] <- cm$byClass[, "Sensitivity"]
@@ -64,13 +59,10 @@ for (i in 1:100) {
   # Micro-averaged ROC (flattened labels and probs)
   true_train_bin <- model.matrix(~ Class - 1, data = train_df)
   true_test_bin <- model.matrix(~ Class - 1, data = test_df)
-  
   roc_train <- roc(c(true_train_bin), c(prob_train), quiet = TRUE)
   roc_test <- roc(c(true_test_bin), c(prob_test), quiet = TRUE)
-  
   auc_train <- auc(roc_train)
   auc_test <- auc(roc_test)
-  
   auc_train_values <- c(auc_train_values, auc_train)
   auc_test_values <- c(auc_test_values, auc_test)
   
@@ -90,7 +82,7 @@ average_metric <- function(metric_list) {
   do.call(rbind, metric_list) |> colMeans(na.rm = TRUE)
 }
 
-# Results
+# Results of multinomial model
 cat("Average Overall Accuracy over 100 iterations:", mean(accuracy_vec), "\n\n")
 cat("Average Class-wise Metrics:\n")
 print(data.frame(
@@ -151,14 +143,17 @@ ggplot() +
 
 ggsave("ROC.png", plot = last_plot(), dpi = 300, height = 2.8, width = 6.6, units = "in")
 
-# Predict New Patient (Example Values)
-new_patient <- data.frame(
-  ALAD = 32000,# Replace with actual values
+
+
+
+# Example use case of multinomual logistic regression model:
+new_patient <- data.frame( # Replace with actual protein level of patient
+  ALAD = 32000, 
   S100A7 = 3000,
-  APOC1 = 100000,  # Replace with actual values
+  APOC1 = 100000,  
   KRT78 = 30000,
-  LGALS1 = 6.8,   # Replace with actual values
-  CD226 = 59000   # Replace with actual values
+  LGALS1 = 6.8,  
+  CD226 = 59000   
 )
 
 # Get predicted probabilities
@@ -171,80 +166,14 @@ patient_class <- predict(model, newdata = new_patient, type = "class")
 cat("\nPredicted Class:", as.character(patient_class), "\n")
 
 
-# # example code for predicting results
-# # Load required packages
-# library(nnet)  
-# library(caret) 
-# 
-# # 1. Data Preparation 
-# dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers\\All_proteins_filtered\\50%_cutoff\\MultinomialGeneral_NvsMGUSvsIDvsREL.csv")
-# dataset <- read.csv("C:\\Users\\angel\\Documents\\UCD\\MM EV\\AC_project\\ROC\\Protein Markers\\All_proteins_filtered\\50%_cutoff\\MultinomialGeneral_NvsMGUSvsID,REL,REM.csv")
-# 
-# 
-# # For multiple levels comparison
-# dataset$Class <- as.factor(dataset$Class)
-# x_dataset <- as.matrix(dataset[, 3:ncol(dataset)])
-# y_dataset <- factor(dataset$Class, levels = c("N", "Asymptomatic", "Symptomatic"))
-# 
-# selected_predictors <- c("ALAD", "S100A7", "LGALS1", "APOC1", "KRT78", "CD226") 
-# set.seed(123)
-# trainIndex <- createDataPartition(dataset$Class, p = 0.7, list = FALSE)
-# trainData <- dataset[trainIndex, ]
-# testData <- dataset[-trainIndex, ]
-# 
-# # Train multinomial logistic regression model with selected predictors
-# train_df <- trainData[, c("Class", selected_predictors)]  # Selected predictors
-# test_df <- testData[, c("Class", selected_predictors)]
-# 
-# multinom_model <- multinom(Class ~ ., data = train_df, maxit = 100, trace = FALSE)
-# 
-# 
-# # 4. Model Summary
-# summary(multinom_model)
-# 
-# # 5. Predictions
-# test_predictions <- predict(multinom_model, newdata = test_df, type = "class")
-# test_probabilities <- predict(multinom_model, newdata = test_df, type = "probs")
-# 
-# # 6. Evaluation
-# conf_matrix <- confusionMatrix(test_predictions, test_df$Class)
-# print(conf_matrix$table)
-# cat("Overall Accuracy:", conf_matrix$overall['Accuracy'], "\n")
-# 
-# 
-# # 7. Class-Specific Performance
-# print(conf_matrix$byClass[, c("Sensitivity", "Specificity", "Pos Pred Value", "Neg Pred Value")])
-# 
-# 
-# # 8. Predict New Patient (Example Values)
-# new_patient <- data.frame(
-#   ALAD = 50000,# Replace with actual values
-#   S100A7 = 3000,
-#   APOC1 = 100000,  # Replace with actual values
-#   KRT78 = 30000,
-#   LGALS1 = 6.8,   # Replace with actual values
-#   CD226 = 25000   # Replace with actual values
-# )
-# 
-# # Get predicted probabilities
-# patient_probs <- predict(multinom_model, newdata = new_patient, type = "probs")
-# print("Predicted Probabilities:")
-# print(round(patient_probs, 3))  # Rounded to 3 decimal places
-# 
-# # Get final classification
-# patient_class <- predict(multinom_model, newdata = new_patient, type = "class")
-# cat("\nPredicted Class:", as.character(patient_class), "\n")
 
 
 
-
-
-
-# Plots for multiple groups
+# Box plots for multiple groups
 custom_labels <- c("N" = "N", "Asymptomatic" = "MGUS", "Symptomatic" = "ID,REL,REM") # N, Asymptomatic, symptomatic PB
 custom_labels <- c("N" = "N", "Asymptomatic" = "MGUS", "Symptomatic" = "AD,REM") # N, Asymptomatic, symptomatic BM
 
-# Plots
+# Box plots
 plot_boxplot <- function(predictor) {
   dataset$Class <- factor(dataset$Class, levels = c("N", "Asymptomatic", "Symptomatic"))
   max_y <- max(dataset[[predictor]], na.rm = TRUE)
@@ -284,7 +213,7 @@ plot_boxplot <- function(predictor) {
     )
 }
 
-# Generate boxplots with corrected LFQ thresholds -- PB
+# Generate boxplots: MM PB
 plot_boxplot("ALAD")
 ggsave("GenMultinom_ALAD_PB_boxplot.png", plot = last_plot(), dpi = 300, height = 2.8, width = 3.5, units = "in")
 plot_boxplot("S100A7")
@@ -299,7 +228,7 @@ plot_boxplot("CD226")
 ggsave("GenMultinom_CD226_PB_boxplot.png", plot = last_plot(), dpi = 300, height = 2.8, width = 3.5, units = "in")
 
 
-# Generate boxplots with corrected LFQ thresholds -- BM
+# Generate boxplots: MM BM
 plot_boxplot("C8G")
 ggsave("GenMultinom_C8G_BM_boxplot.png", plot = last_plot(), dpi = 300, height = 2.8, width = 3, units = "in")
 plot_boxplot("GLIPR2")
