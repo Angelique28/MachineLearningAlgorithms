@@ -1,3 +1,6 @@
+# Set working directory to project root
+setwd("..")  
+
 # Load Source Files (Functions) 
 source("R/libraries.R")
 source("R/feature_selection.R")
