@@ -12,10 +12,17 @@
 #' - Coordinates are flipped to display horizontal bars for clarity.
 divergence_plot <- function() {
   # selected biomarker coefficients (from L1 regularisation)
+  # data <- data.frame(
+  #   Protein = c("ALAD", "S100A7", "ALAD", "CD226", "ALAD", "LGALS1", "CD226", "KRT78", "APOC1"),
+  #   s1 = c(-2.67E-05, -5.08E-06, -4.899E-06, -1.58E-06, -9.959E-06,8.39E-06, -6.49E-06, -2.29E-05, 1.93E-07),
+  #   Class = c("General MM", "General MM", "Active disease", "Active disease", "Initial Diagnosis", "Initial Diagnosis", "Relapse", "MGUS", "MGUS")
+  # )
+  
+  # For updated binary models divergence plot
   data <- data.frame(
-    Protein = c("ALAD", "S100A7", "ALAD", "CD226", "ALAD", "LGALS1", "CD226", "KRT78", "APOC1"),
-    s1 = c(-2.67E-05, -5.08E-06, -4.899E-06, -1.58E-06, -9.959E-06,8.39E-06, -6.49E-06, -2.29E-05, 1.93E-07),
-    Class = c("General MM", "General MM", "Active disease", "Active disease", "Initial Diagnosis", "Initial Diagnosis", "Relapse", "MGUS", "MGUS")
+    Protein = c("APOC1", "KRT78", "ALAD", "LGALS1", "CD226"),
+    s1 = c(1.93E-07, -2.29E-05, -9.959E-06, 8.39E-06, -6.49E-06),
+    Class = c("MGUS", "MGUS", "Initial Diagnosis", "Initial Diagnosis", "Relapse") 
   )
   
   # Order factors based on class

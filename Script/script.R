@@ -1,23 +1,13 @@
-# Set working directory to project root
+# Set working directory to project root - set the working directory to the "scripts" folder to run this Script successfully
 setwd("..")  
 
-# Load Source Files (Functions) 
-source("R/libraries.R")
-source("R/feature_selection.R")
-source("R/store_performance_metrics.R")
-source("R/predictors.R")
-source("R/run_log_reg.R")
-source("R/print_binary_model_results.R")
-source("R/plot_roc_curve.R")
-source("R/run_dec_tree.R")
-source("R/divergence_plot.R")
-source("R/get_individual_threshold.R")
-source("R/plot_box_plot.R")
-source("R/get_combined_threshold.R")
-source("R/get_log_reg_equation.R")
-source("R/run_multinomial_log_reg.R")
-source("R/average_metric_multinom.R")
-source("R/print_multinomial_model_results.R")
+# Load Source Files (libraries, functions for selecting protein predictors, storing performance metrics, running models, all statistical and visualisation of results) 
+source("src/libraries.R") 
+source("src/select_predictors.R")
+source("src/store_performance_metrics.R")
+source("src/run_models.R")
+source("src/results.R")
+
 
 # Load Libraries
 load_libraries <- libraries()
@@ -27,7 +17,7 @@ load_libraries <- libraries()
 # To run PB initial diagnosis MM model: insert the file name "N,MGUS_vs_ID_PBMMEV.csv"
 # To run PB relapse MM model: insert the file name "N,REM_vs_REL_PBMMEV.csv"
 # To run BM active symptomatic MM model: insert the file name "N,MGUS_vs_AD_BMMMEV.csv"
-dataset <- read.csv("data/N_vs_MGUS_PBMMEV.csv") 
+dataset <- read.csv("data/N,REM_vs_REL_PBMMEV.csv") 
 
 dataset$Class <- as.factor(dataset$Class)
 
@@ -37,8 +27,8 @@ selected <- feature_selection(dataset)
 # Initialize empty vectors and lists to store performance metrics
 metrics <- store_performance_metrics()
 
-# Assign predefined optimal selected predictors, change function input to "asymptomatic", "ID", "rel", or "active_symptomatic_BM" accordingly
-selected_predictors <- predictors("asymptomatic") 
+# Assign predefined optimal selected predictors, change function input to "asymptomatic", "ID", "REL", or "active_symptomatic_BM" accordingly
+selected_predictors <- predictors("REL") 
 
 # Run logistic regression and store results in metrics
 metrics <- run_log_reg(dataset, selected_predictors, metrics, n_iterations = 100, seed = 123) 
