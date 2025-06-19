@@ -4,7 +4,7 @@ This analysis pipeline focuses on the identification of diagnostic and prognosti
 <p>The analysis expects data in the <code>/data</code> folder. The proteomic datasets were stratified into clinically relevant groups to support biomarker classification tasks, including:</p>
 <ul>
   <li><strong>Normal</strong> – Healthy controls</li>
-  <li><strong>Asymptomatic MM</strong> – Monoclonal Gammopathy of Undetermined Significance (MGUS)</li>
+  <li><strong>Monoclonal Gammopathy of Undetermined Significance</strong> – (MGUS)</li>
   <li><strong>Initial Diagnosis </strong> – (ID)</li>
   <li><strong>Relapse </strong> – (REL)</li>
   <li><strong>Remission </strong> – (REM)</li>
@@ -20,7 +20,7 @@ This analysis pipeline focuses on the identification of diagnostic and prognosti
 <h4>MM PB EV Classification Models:</h4>
 <ul>
 	<li><strong>General asymptomatic and symptomatic MM model</strong> - (Normal vs MGUS vs ID + REL + REM)</li>
-	<li><strong>Asymptomatic MM model</strong> - (Normal vs MGUS)</li>
+	<li><strong>MGUS model</strong> - (Normal vs MGUS)</li>
 	<li><strong>Initial diagnosis model</strong> - (Normal + MGUS vs ID)</li>
 	<li><strong>Relapse model</strong> - (Normal + REM vs REL)</li>
 </ul>
