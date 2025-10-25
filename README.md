@@ -13,13 +13,13 @@ This analysis pipeline focuses on the identification of diagnostic and prognosti
 
 <h4>MM BM EV Classification Models:</h4>
 <ul>
-	<li><strong>General asymptomatic and symptomatic MM model</strong> - (Normal vs MGUS vs Active symptomatic MM + REM)</li>
+	<li><strong>General asymptomatic/symptomatic MM model</strong> - (Normal vs MGUS vs Active symptomatic MM + REM)</li>
 	<li><strong>Active symptomatic MM model</strong> - (Normal + MGUS vs ID + REL)</li>
 </ul>
 
 <h4>MM PB EV Classification Models:</h4>
 <ul>
-	<li><strong>General asymptomatic and symptomatic MM model</strong> - (Normal vs MGUS vs ID + REL + REM)</li>
+	<li><strong>General asymptomatic/symptomatic MM model</strong> - (Normal vs MGUS vs ID + REL + REM)</li>
 	<li><strong>MGUS model</strong> - (Normal vs MGUS)</li>
 	<li><strong>Initial diagnosis model</strong> - (Normal + MGUS vs ID)</li>
 	<li><strong>Relapse model</strong> - (Normal + REM vs REL)</li>
