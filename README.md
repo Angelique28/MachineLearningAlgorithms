@@ -13,13 +13,13 @@ This analysis pipeline focuses on the identification of diagnostic and prognosti
 
 <h4>MM BM EV Classification Models:</h4>
 <ul>
-	<li><strong>general asymptomatic/symptomatic MM model</strong> - (Normal vs MGUS vs Active symptomatic MM + REM)</li>
+	<li><strong>General asymptomatic/symptomatic MM model</strong> - (Normal vs MGUS vs Active symptomatic MM + REM)</li>
 	<li><strong>Active symptomatic MM model</strong> - (Normal + MGUS vs ID + REL)</li>
 </ul>
 
 <h4>MM PB EV Classification Models:</h4>
 <ul>
-	<li><strong>general asymptomatic/symptomatic MM model</strong> - (Normal vs MGUS vs ID + REL + REM)</li>
+	<li><strong>General asymptomatic/symptomatic MM model</strong> - (Normal vs MGUS vs ID + REL + REM)</li>
 	<li><strong>MGUS model</strong> - (Normal vs MGUS)</li>
 	<li><strong>Initial diagnosis model</strong> - (Normal + MGUS vs ID)</li>
 	<li><strong>Relapse model</strong> - (Normal + REM vs REL)</li>
@@ -28,3 +28,4 @@ This analysis pipeline focuses on the identification of diagnostic and prognosti
 <h2>Analysis Pipeline</h2>
 <p>The analysis consists of a series of functions stored in the <code>/R</code> folder that are designed to be run in order. Run <code>script.R</code> in the <code>src</code> folder</p>
 <p>This pipeline allows the evaluation of classification performance using optimal combinations of selected protein features, identified through L1 regularization. Models are fitted using logistic regression via the <code>glm</code> function and decision tree algorithms via the <code>rpart</code> package in R.</p>
+
